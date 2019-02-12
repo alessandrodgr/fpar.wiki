@@ -1,6 +1,9 @@
 #### Table of Contents  
 * [Instantiation](#instantiation)
 * [Usage](#usage)
+  * [Bottom type](#bottom-type)
+  * [Sequence type](#sequence-type)
+  * [Signatures](#signatures)
 * [Type safety](#type-safety)
 
 ***
