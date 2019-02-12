@@ -90,5 +90,5 @@ try {
 ```
 In general, other than the exception mechanism, every object has three functions that perform type checking at runtime:
 * `isBottom` checks if the object has no value (bottom)
-* `isSequence` checks if the object represent a sequence
+* `isSequence` checks if the object represents a sequence
 * `is<T>` checks if the object contains an atom of type `T`
