@@ -34,6 +34,11 @@ Number y = 3.14;
 Number z; // Bottom
 auto s = Sequence<Number>({x, y, z});
 ```
+To use atomic values you can cast, assign or pass objects to functions/operators that accept the value encapsulated in them:
+```cpp
+Number x = 40;
+std::cout << (x + 2) << std::endl; // prints 42
+```
 ### Bottom type
 Variable `z` doesn't have a value. In general, every non initialised variable is bottom. One equivalent way to declare a variable that has no value is to assign `Bottom` to it:
 ```
@@ -70,3 +75,20 @@ Number add (Number x, Number y) {
 ```
 
 ## Type safety
+Type safety is assured by type checking both at runtime and compile time. For example, the compiler can tell if your using the instantiated type correctly or not:
+```cpp
+Number x = "hello";  // error at compile time
+```
+If something like this happens at runtime, then an exception is thrown:
+```cpp
+Number x = 5;
+try {
+  std::cout << (float)x;
+} catch ( const std : : bad_variant_access&) {
+  // x is not a float, accessing to it as a float is illegal
+}
+```
+In general, other than the exception mechanism, every object has three functions that perform type checking at runtime:
+* `isBottom` checks if the object has no value (bottom)
+* `isSequence` checks if the object represent a sequence
+* `is<T>` checks if the object contains an atom of type `T`
