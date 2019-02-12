@@ -50,3 +50,13 @@ for (int i = 0; i < n; i++) {
 assert(s.size() == n); // n elements added
 ```
 Finally, notice that operations on sequences are pretty idiomatic with respect to STL containers, meaning that most operation available on vectors, deques and so on are also available for sequences (in an immutable semantics). In particular, they are implemented as [flex vectors](https://sinusoid.es/immer/containers.html#flex-vector) from the immer library. To know more on how they work refer to immer documentation.
+
+## Signatures
+As a strongly typed programming language, types of course play a role also in functions signatures. Since fpar is implemented as a eDSL, function declaration is _borrowed_ by C++ so we can declare them in the expected way:
+```cpp
+Number add (Number x, Number y) {
+  return (int)x + (int)y;
+}
+```
+
+## Type safety
