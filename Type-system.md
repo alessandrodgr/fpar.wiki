@@ -44,7 +44,7 @@ Variable `z` doesn't have a value. In general, every non initialised variable is
 ```
 Number z = Bottom;
 ```
-`Bottom` is a special constant and it is always part of the type system. You can assign it, but also pass it as an argument or return it from functions.
+`Bottom` is a special constant and it is always part of the type system. You can assign it, but also pass it as an argument or return it from functions. It can be used to signals errors in a computation.
 
 ### Sequence type
 Sequences are **immutable** data structures that store sequences of objects, and by the recursive definition of `Object` they also are objects themselves.
