@@ -84,7 +84,7 @@ If something like this happens at runtime, then an exception is thrown:
 Number x = 5;
 try {
   std::cout << (float)x;
-} catch ( const std : : bad_variant_access&) {
+} catch ( const std::bad_variant_access&) {
   // x is not a float, accessing to it as a float is illegal
 }
 ```
