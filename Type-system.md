@@ -12,7 +12,7 @@ using Basic = Object<int, float, char, std::string>; // support basic types
 
 using Animal = Object<Dog, Zebra, Ant>; // support for custom classes 
 ```
-Of course these statement just define aliases for their right hand side, therefore they are not really necessary even though they make code cleaner.
+Of course these statements just define aliases for their right hand side, therefore they are not really necessary even though they make code cleaner.
 
 Each instantiation always has `size_t` and `bool` as base types, so you don't have to specify them.
 
@@ -32,3 +32,13 @@ Number z = Bottom;
 `Bottom` is a special constant and it is always part of the type system. You can assign it, but also pass it as an argument or return it from functions.
 
 ### Sequence type
+Sequences are **immutable** data structures that store sequences of objects, and by the recursive definition of `Object` they also are objects themselves.
+Being immutable implies that every update operation doesn't change the internal state of the structure but instead it returns an updated version (copy) of it.
+```cpp
+auto s = Sequence<Number>({x, y, z});
+s.push_back(23); // the result is just lost
+assert(s.size() == 3); // last push didn't change the internal state
+s = s.push_back(9.99); // assignment makes the operation effectful
+assert(s.size() == 4);
+```
+As you can see from the example, an update operation on a sequence changes its state only if the result is assigned back to it.
