@@ -41,4 +41,12 @@ assert(s.size() == 3); // last push didn't change the internal state
 s = s.push_back(9.99); // assignment makes the operation effectful
 assert(s.size() == 4);
 ```
-As you can see from the example, an update operation on a sequence changes its state only if the result is assigned back to it.
+As you can see from the example, an update operation on a sequence changes its state only if the result is assigned back to it. Of course, in a batch update this could result in useless short-lived copies and for this reason, _move semantics_ comes to the rescue:
+```cpp
+Sequence<Number> s(); // empty 
+for (int i = 0; i < n; i++) {
+  std::move(s).push_back(i); // s as an rvalue can be mutably updated
+}
+assert(s.size() == n); // n elements added
+```
+Finally, notice that operations on sequences are pretty idiomatic with respect to STL containers, meaning that most operation available on vectors, deques and so on are also available for sequences (in an immutable semantics). In particular, they are implemented as [flex vectors](https://sinusoid.es/immer/containers.html#flex-vector) from the immer library. To know more on how they work refer to immer documentation.
