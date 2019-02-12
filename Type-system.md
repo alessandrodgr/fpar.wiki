@@ -1,3 +1,10 @@
+#### Table of Contents  
+* [Instantiation](#instantiation)
+* [Usage](#usage)
+* [Type safety](#type-safety)
+
+***
+
 **fpar** provides an implementation of FP type system as described by Backus, meaning that there is a single polymorphic and recursive type `Object` that can be:
 * an atom (base type such as integer, floats, strings, user-defined classes...)
 * `Bottom` (type with no values)
@@ -51,7 +58,7 @@ assert(s.size() == n); // n elements added
 ```
 Finally, notice that operations on sequences are pretty idiomatic with respect to STL containers, meaning that most operation available on vectors, deques and so on are also available for sequences (in an immutable semantics). In particular, they are implemented as [flex vectors](https://sinusoid.es/immer/containers.html#flex-vector) from the immer library. To know more on how they work refer to immer documentation.
 
-## Signatures
+### Signatures
 As a strongly typed programming language, types of course play a role also in functions signatures. Since fpar is implemented as a eDSL, function declaration is _borrowed_ by C++ so we can declare them in the expected way:
 ```cpp
 Number add (Number x, Number y) {
