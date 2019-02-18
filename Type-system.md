@@ -64,6 +64,8 @@ for (int i = 0; i < n; i++) {
 }
 assert(s.size() == n); // n elements added
 ```
+Notice that, technically, sequences are homogenous: they can store only elements of a specific type (e.g. `Number`). Practically they are **heterogenous** since in fpar a single `Object` instantiation is a set of multiple types.
+
 Finally, notice that operations on sequences are pretty idiomatic with respect to STL containers, meaning that most operation available on vectors, deques and so on are also available for sequences (in an immutable semantics). In particular, they are implemented as [flex vectors](https://sinusoid.es/immer/containers.html#flex-vector) from the immer library. To know more on how they work refer to immer documentation.
 
 ### Signatures
