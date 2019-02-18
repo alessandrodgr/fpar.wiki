@@ -1,6 +1,10 @@
 #### Table of Contents  
 
 * [Code style](#code-style)
+* [Library functions](#library-functions)
+  * [Logical/arithmetic operators](#logicalarithmetic-operators)
+  * [Sequence manipulation](#sequence-manipulation)
+  * [General purpose](#general-purpose)
 
 ***
 
@@ -28,3 +32,11 @@ From this skeleton we can rule out some guidelines:
 * the first statement is a bottom check if we want our system to be _bottom preserving_ (see [Backus 11.2.3](https://github.com/alessandrodgr/fpar/blob/master/backus_turingaward_lecture.pdf))
 * the only argument is a reference such that there is no overhead in parameter passing
 * the only argument is a constant to enforce _const-correctness_ and immutability
+
+## Library functions
+
+### Logical/arithmetic operators
+
+### Sequence manipulation
+
+### General purpose
